@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دورة الإسعافات الأولية التفاعلية</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f0f9ff; /* Light blue background */
+        }
+        .topic-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .topic-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        .content-section {
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .content-section.active {
+            display: block; /* Shown when active */
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .main-title {
+            animation: color-change 5s infinite alternate;
+        }
+        @keyframes color-change {
+            0% { color: #2563eb; }
+            50% { color: #16a34a; }
+            100% { color: #db2777; }
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <!-- Main Container -->
+    <div class="container mx-auto p-4 md:p-8">
+
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-bold main-title">دورة الإسعافات الأولية التفاعلية</h1>
+            <p class="text-lg text-gray-600 mt-4">إعداد: د. وفاء فودة | تصميم تفاعلي لتسهيل التعلم</p>
+            <p class="text-md text-gray-500 mt-2">اضغط على أحد الموضوعات أدناه لبدء رحلتك التعليمية</p>
+        </header>
+
+        <!-- Topics Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            <!-- Topic 1: Bones and Skeleton -->
+            <div id="topic-skeleton" class="topic-card bg-white p-6 rounded-2xl shadow-lg cursor-pointer border-4 border-transparent hover:border-blue-500" onclick="showContent('skeleton')">
+                <h2 class="text-2xl font-bold text-blue-600 mb-3">الهيكل العظمي والعظام</h2>
+                <p class="text-gray-600">تعرف على الهيكل الذي يدعم جسمك ويحمي أعضائك الحيوية.</p>
+            </div>
+            <!-- Topic 2: Fractures -->
+            <div id="topic-fractures" class="topic-card bg-white p-6 rounded-2xl shadow-lg cursor-pointer border-4 border-transparent hover:border-green-500" onclick="showContent('fractures')">
+                <h2 class="text-2xl font-bold text-green-600 mb-3">الكسور (Fractures)</h2>
+                <p class="text-gray-600">ما هي الكسور؟ كيف تتعرف عليها وماذا تفعل عند حدوثها؟</p>
+            </div>
+            <!-- Topic 3: Head Injuries -->
+            <div id="topic-head" class="topic-card bg-white p-6 rounded-2xl shadow-lg cursor-pointer border-4 border-transparent hover:border-red-500" onclick="showContent('head')">
+                <h2 class="text-2xl font-bold text-red-600 mb-3">إصابات الرأس</h2>
+                <p class="text-gray-600">تعلم كيفية تقييم والتعامل مع إصابات الرأس الخطيرة.</p>
+            </div>
+        </div>
+
+        <!-- Content Display Area -->
+        <div id="content-area" class="mt-8">
+            <!-- Initial Message -->
+            <div id="initial-message" class="text-center p-10 bg-white rounded-2xl shadow-md">
+                <h3 class="text-2xl font-semibold text-gray-700">مرحباً بك في رحلتك لتعلم الإسعافات الأولية!</h3>
+                <p class="mt-2 text-gray-500">اختر موضوعًا من الأعلى لعرض الشرح التفاعلي.</p>
+                <img src="https://placehold.co/600x300/e0f2fe/0c4a6e?text=ابدأ+التعلم+الآن" alt="صورة ترحيبية" class="mx-auto mt-6 rounded-lg">
+            </div>
+
+            <!-- Skeleton Content -->
+            <section id="content-skeleton" class="content-section bg-white rounded-2xl shadow-xl p-8">
+                <h2 class="text-3xl font-bold text-blue-700 mb-6 border-b-4 border-blue-200 pb-2">الهيكل العظمي: أساس الجسم</h2>
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <p class="mb-4 text-lg leading-relaxed">الهيكل العظمي هو إطار العظام الذي بني عليه الجسم لدعم العضلات والأوعية الدموية والأعصاب. كما أنه يحمي الأعضاء الهامة مثل الدماغ والقلب.</p>
+                        <h4 class="font-bold text-xl mb-3 text-blue-600">مكونات العظام:</h4>
+                        <ul class="list-disc pr-5 space-y-2 text-gray-700">
+                            <li><strong>العظم المضغوط (Compact bone):</strong> الطبقة الخارجية الصلبة والكثيفة.</li>
+                            <li><strong>العظم الإسفنجي (Spongy bone):</strong> يوجد في الداخل وهو أقل كثافة.</li>
+                            <li><strong>نخاع العظم (Bone marrow):</strong> نسيج رخو في تجويف بعض العظام، مسؤول عن إنتاج خلايا الدم.</li>
+                            <li><strong>السمحاق (Periosteum):</strong> غشاء يغطي العظم ويحتوي على الأعصاب والأوعية الدموية.</li>
+                        </ul>
+                    </div>
+                    <img src="https://placehold.co/600x450/e0f2fe/0c4a6e?text=أجزاء+العظم" alt="أجزاء العظم" class="rounded-lg shadow-md w-full h-auto">
+                </div>
+            </section>
+
+            <!-- Fractures Content -->
+            <section id="content-fractures" class="content-section bg-white rounded-2xl shadow-xl p-8">
+                <h2 class="text-3xl font-bold text-green-700 mb-6 border-b-4 border-green-200 pb-2">الكسور: الأنواع والتعامل معها</h2>
+                <p class="mb-6 text-lg">الكسر هو أي شرخ أو كسر في العظم. يمكن أن تكون بسيطة أو معقدة.</p>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div class="bg-green-50 p-6 rounded-lg border-l-4 border-green-500">
+                        <h4 class="font-bold text-xl mb-2 text-green-800">الكسر المغلق (Closed)</h4>
+                        <p>الجلد فوق منطقة الكسر سليم ولا يوجد جرح خارجي.</p>
+                        <img src="https://placehold.co/400x300/f0fdf4/15803d?text=كسر+مغلق" alt="كسر مغلق" class="mt-4 rounded-lg">
+                    </div>
+                    <div class="bg-red-50 p-6 rounded-lg border-l-4 border-red-500">
+                        <h4 class="font-bold text-xl mb-2 text-red-800">الكسر المفتوح (Open)</h4>
+                        <p>يوجد جرح في الجلد فوق الكسر، وقد يبرز العظم المكسور من خلاله. هذا النوع أكثر خطورة بسبب خطر العدوى.</p>
+                        <img src="https://placehold.co/400x300/fef2f2/b91c1c?text=كسر+مفتوح" alt="كسر مفتوح" class="mt-4 rounded-lg">
+                    </div>
+                </div>
+
+                <h4 class="font-bold text-2xl mb-4 text-green-600">كيف تتعرف على الكسر؟</h4>
+                <ul class="list-inside list-disc space-y-3 mb-6 bg-gray-50 p-6 rounded-lg">
+                    <li><strong class="text-red-600">ألم شديد:</strong> في منطقة الإصابة.</li>
+                    <li><strong>تورم وكدمات:</strong> حول منطقة الكسر.</li>
+                    <li><strong>تشوه:</strong> قد يبدو الطرف المصاب في غير مكانه الطبيعي أو بزاوية غريبة.</li>
+                    <li><strong>فقدان القدرة:</strong> صعوبة أو عدم القدرة على تحريك الجزء المصاب.</li>
+                    <li><strong>صوت طقطقة:</strong> قد يسمع المصاب أو المسعف صوت طقطقة وقت حدوث الإصابة.</li>
+                </ul>
+
+                <h4 class="font-bold text-2xl mb-4 text-green-600">ماذا تفعل؟ (الإسعاف الأولي)</h4>
+                <ol class="list-decimal pr-5 space-y-3">
+                    <li><strong>لا تحرك المصاب:</strong> إلا إذا كان في مكان خطر.</li>
+                    <li><strong>ادعم الطرف المصاب:</strong> استخدم الوسائد أو الملابس لتثبيت الطرف في الوضع الذي وجدته عليه.</li>
+                    <li><strong>لا تحاول تعديل الكسر:</strong> اترك هذا الأمر للمختصين.</li>
+                    <li><strong>اتصل بالإسعاف:</strong> خصوصًا في الكسور المفتوحة أو إذا كان الألم شديدًا.</li>
+                    <li><strong>غطِ الجروح:</strong> في حالة الكسر المفتوح، غطِ الجرح بضمادة معقمة ونظيفة.</li>
+                </ol>
+            </section>
+
+            <!-- Head Injuries Content -->
+            <section id="content-head" class="content-section bg-white rounded-2xl shadow-xl p-8">
+                <h2 class="text-3xl font-bold text-red-700 mb-6 border-b-4 border-red-200 pb-2">إصابات الرأس: التقييم والعلامات الخطيرة</h2>
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h4 class="font-bold text-2xl mb-4 text-red-600">تقييم مستوى الوعي (AVPU)</h4>
+                        <p class="mb-4">هو مقياس بسيط وسريع لتقييم مستوى وعي المصاب:</p>
+                        <ul class="space-y-2 text-lg">
+                            <li><strong class="text-blue-600">A = Alert (منتبه):</strong> هل المصاب واعٍ وعيناه مفتوحتان ويجيب على الأسئلة؟</li>
+                            <li><strong class="text-green-600">V = Voice (يستجيب للصوت):</strong> هل يستجيب عند مناداته أو يطيع الأوامر البسيطة؟</li>
+                            <li><strong class="text-yellow-600">P = Pain (يستجيب للألم):</strong> هل يتحرك أو يفتح عينيه عند قرص شحمة أذنه؟</li>
+                            <li><strong class="text-red-600">U = Unresponsive (لا يستجيب):</strong> لا يوجد أي استجابة لأي مؤثر.</li>
+                        </ul>
+                    </div>
+                    <img src="https://placehold.co/600x400/fef2f2/b91c1c?text=تقييم+الوعي+AVPU" alt="مقياس AVPU" class="rounded-lg shadow-md w-full h-auto">
+                </div>
+                
+                <div class="mt-10 bg-red-50 border-t-4 border-red-500 rounded-b text-red-900 px-4 py-3 shadow-md" role="alert">
+                    <div class="flex">
+                        <div class="py-1"><svg class="fill-current h-6 w-6 text-red-500 mr-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M2.93 17.07A10 10 0 1 1 17.07 2.93 10 10 0 0 1 2.93 17.07zM9 5v6h2V5H9zm0 8h2v-2H9v2z"/></svg></div>
+                        <div>
+                            <p class="font-bold text-xl">علامات تدهور إصابة الرأس (اطلب المساعدة فوراً)</p>
+                            <ul class="list-disc mt-2 pr-5">
+                                <li>زيادة النعاس وصعوبة الاستيقاظ.</li>
+                                <li>صداع حاد ومستمر.</li>
+                                <li>ارتباك، دوخة، أو فقدان في التوازن.</li>
+                                <li>صعوبة في الكلام أو المشي.</li>
+                                <li>قيء متكرر بعد الإصابة.</li>
+                                <li>ازدواجية في الرؤية.</li>
+                                <li>حدوث تشنجات (صرع).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 class="font-bold text-2xl mt-8 mb-4 text-red-600">ماذا تفعل؟ (الإسعاف الأولي)</h4>
+                <ol class="list-decimal pr-5 space-y-3">
+                    <li>أجلس المصاب وضع كمادة باردة على مكان الإصابة.</li>
+                    <li>قم بتقييم مستوى الوعي باستخدام مقياس AVPU.</li>
+                    <li>عالج أي جروح في فروة الرأس بالضغط المباشر عليها بقطعة قماش نظيفة.</li>
+                    <li>راقب العلامات الحيوية (التنفس والنبض) باستمرار.</li>
+                    <li>انصح المصاب بطلب المساعدة الطبية إذا ظهرت عليه أي من علامات التدهور المذكورة أعلاه.</li>
+                </ol>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center p-6 bg-gray-800 text-white mt-12">
+        <p>&copy; 2024 - تصميم تفاعلي بواسطة Gemini. المحتوى العلمي بإشراف د. وفاء فودة.</p>
+    </footer>
+
+    <script>
+        // Get all content sections
+        const contentSections = document.querySelectorAll('.content-section');
+        // Get the initial message element
+        const initialMessage = document.getElementById('initial-message');
+        // Get all topic cards
+        const topicCards = document.querySelectorAll('.topic-card');
+
+        /**
+         * Shows the content for the selected topic and hides others.
+         * @param {string} topicId - The ID of the topic to show.
+         */
+        function showContent(topicId) {
+            // Hide the initial message
+            initialMessage.style.display = 'none';
+
+            // Loop through all content sections
+            contentSections.forEach(section => {
+                // If the section ID matches the selected topic, show it. Otherwise, hide it.
+                if (section.id === `content-${topicId}`) {
+                    section.classList.add('active');
+                } else {
+                    section.classList.remove('active');
+                }
+            });
+
+            // Update active state for topic cards
+            topicCards.forEach(card => {
+                if (card.id === `topic-${topicId}`) {
+                    // Add a visual indicator for the active card
+                    card.classList.add('ring-4', 'ring-offset-2', 'ring-pink-500');
+                } else {
+                    // Remove the indicator from inactive cards
+                    card.classList.remove('ring-4', 'ring-offset-2', 'ring-pink-500');
+                }
+            });
+            
+            // Scroll to the content area for better visibility on mobile
+            const contentArea = document.getElementById('content-area');
+            contentArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+
+</body>
+</html>
